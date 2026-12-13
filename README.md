@@ -2,6 +2,8 @@
 
 用粵語記低每杯咖啡由第一啖到餘韻嘅變化。可以重播時間軸、比較兩次品嚐、搜尋咖啡庫、查看風味統計同匯出備份。
 
+**[打開品啡手記](https://heymian-dotcom.github.io/coffee-journal/)**
+
 ## 加入主畫面
 
 請使用正式 HTTPS 網址。直接打開單一 HTML 檔案可以試用，完整安裝功能要靠網頁伺服器。
@@ -33,4 +35,4 @@ python3 -m http.server 3000 --bind 127.0.0.1
 
 喺瀏覽器開啟 http://127.0.0.1:3000/ 。重新建置會同步更新首頁同離線快取版本。
 
-GitHub Pages 可以選用 main 分支嘅根目錄。部署新版本時記得同時更新 index.html、sw.js、manifest.webmanifest 同 icons。請勿將私人備份放入原始碼。
+呢個倉庫用 `main` 管理原始碼，GitHub Pages 由 `gh-pages` 分支根目錄發佈。將測試好嘅版本提交到 `main` 後，執行 `git push origin main:gh-pages` 更新網站。請勿將私人備份放入原始碼。
