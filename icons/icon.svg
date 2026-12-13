@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+  <title>品啡手記</title>
+  <rect width="128" height="128" fill="#16473d"/>
+  <path fill="#f2edda" d="M61 49C60 29 73 16 95 17C95 35 86 49 67 50C69 43 78 31 85 26C75 31 66 40 61 49Z"/>
+  <path fill="#ed915b" d="M55 49C55 33 45 22 27 22C27 38 36 49 51 50C48 43 43 36 36 31Q48 37 55 49Z"/>
+  <path fill="none" stroke="#fbf4df" stroke-width="7" stroke-linejoin="round" d="M94 62C106 58 116 64 111 75C108 82 99 85 88 84"/>
+  <path fill="#fbf4df" d="M22 57H94Q97 57 97 60C97 86 83 99 58 99C32 99 19 85 19 60Q19 57 22 57Z"/>
+  <path fill="#16473d" d="M28 66Q32 85 49 91Q29 88 28 66Z"/>
+  <path fill="#ed915b" d="M20 105H96Q98 105 97 107Q94 112 86 112H30Q22 112 19 107Q18 105 20 105Z"/>
+</svg>

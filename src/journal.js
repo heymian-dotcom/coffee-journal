@@ -208,6 +208,9 @@ function exportData(format){
   return download(name,'\uFEFF'+data.map(row=>row.map(csvcell).join(',')).join('\r\n'),'text/csv;charset=utf-8')
  }
  const doc=document.documentElement.cloneNode(true);
+ doc.setAttribute('data-offline-copy','');
+ doc.querySelectorAll('link[rel="manifest"],link[rel="apple-touch-icon"],link[rel="icon"],#install-banner img').forEach(el=>el.remove());
+ for(const id of ['install-banner','install-help','offline-indicator'])doc.querySelector('#'+id).hidden=true;
  for(const selector of ['#page','#popup','#toast','#warning','#nav','#storage'])doc.querySelector(selector).replaceChildren();
  doc.querySelector('#popup').removeAttribute('open');doc.querySelector('#warning').hidden=true;
  doc.querySelector('#seed').textContent=JSON.stringify({...db,space:uid()}).replace(/</g,'\\u003c');

@@ -279,3 +279,30 @@ summary{font-weight:600;cursor:pointer;padding:14px 0}
 .sharebox button{margin-right:6px}
 .sharebox .share-status{min-height:20px;margin-top:10px}
 #share-link{margin:0 0 12px} .sharebox h3:not(:first-child){margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+body{padding-bottom:env(safe-area-inset-bottom)}
+#install-banner{display:flex;align-items:center;justify-content:center;gap:12px;padding:7px max(env(safe-area-inset-right),4%);background:#16473d;color:#fff;font-size:14px}
+#install-banner img{border-radius:8px;height:34px;width:34px;border:1px solid #ffffff40}
+#install-banner button{min-height:36px}
+#install-start{color:#133f34;background:#fbf3de;font-size:14px;font-weight:700;border-radius:24px;padding:6px 15px;white-space:nowrap}
+#install-start:hover{background:#fff}
+#install-hide{padding:3px;width:38px;line-height:1;font-size:23px}
+#install-hide:hover{background:#ffffff18}
+#install-help,#offline-indicator{flex-shrink:0}
+.appbadge{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.appbadge img{border-radius:14px}
+#offline-msg{color:#456d5e;font-size:14px;margin-top:4px}
+#native-install{margin-bottom:18px;width:100%}
+.install-details ol{padding-left:25px;margin:0 0 19px}
+.install-details li{padding-left:4px;margin:7px 0;line-height:1.7}
+.install-details .hint{margin:12px 0}
+@media(max-width:690px){
+ #install-banner{justify-content:space-between;gap:6px;padding:6px 3%}
+ #install-banner span{flex:1;font-size:13px}
+ #install-banner span em{display:none}
+ #install-start{font-size:13px;padding:8px 13px;min-height:40px}
+ #install-banner #install-hide{width:36px;min-height:40px}
+ footer.wrap{flex-wrap:wrap;justify-content:flex-start;gap:12px 21px}
+ footer.wrap #storage{width:100%}
+}
+@media print{#install-banner{display:none!important}}
+@media(display-mode:standalone){#install-banner,#install-help{display:none!important}}
