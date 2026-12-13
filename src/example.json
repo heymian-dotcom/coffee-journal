@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "space": "tasting-notebook-public-v1",
+  "next": 2,
+  "records": [
+    {
+      "id": "example-01",
+      "no": 1,
+      "logged": "",
+      "date": "",
+      "name": "晨光拼配",
+      "country": "示範手記",
+      "region": "虛構樣本",
+      "variety": "阿拉比卡",
+      "process": "日曬",
+      "elevation": "",
+      "producer": "",
+      "roaster": "",
+      "roast": "",
+      "brew": "",
+      "card": "橙皮、可可、烤榛子",
+      "condition": "示範資料。儲存第一杯就會自動移除。",
+      "tags": "柑橘、榛子、可可",
+      "initial": "先感覺到柑橘嘅酸甜，似橙皮。",
+      "mid": "有烤榛子香，口感似鮮奶咁滑。",
+      "finish": "可可味留喺口腔，伴住一點甘甜。",
+      "minutes": "5",
+      "follow": "烤果仁味慢慢散去。",
+      "acid": "似熟橙，酸甜平衡。",
+      "sweet": "中等，放涼後更明顯。",
+      "texture": "中等厚度，順滑。",
+      "dry": "",
+      "wet": "",
+      "opinion": "鍾意堅果香同可可甘甜。",
+      "nextTry": "試吓同一款豆用唔同水溫沖，留意甜感變化。",
+      "round1": "",
+      "round2": "",
+      "round3": ""
+    }
+  ]
+}

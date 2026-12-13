@@ -1,0 +1,13 @@
+*.csv
+*.xlsx
+*.pdf
+*.json
+!src/example.json
+*.html
+!index.html
+!src/app.html
+*.png
+*.jpg
+*.zip
+__pycache__/
+.DS_Store
