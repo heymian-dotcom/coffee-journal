@@ -66,7 +66,7 @@
      <button id="native-install" type="button" class="primary" hidden>安裝應用程式</button>
      ${(apple?['ios','android','desktop']:android?['android','ios','desktop']:['desktop','ios','android']).map(instructions).join('')}
      <p class="hint">如果喺其他 App 入面睇緊，請先用 Safari 或 Chrome 開啟。安裝後，第一次由主畫面開啟時請保持連線，等離線版準備好。</p>
-     <p class="hint">手記只留喺本機。部分裝置會分開儲存瀏覽器同主畫面 App 嘅資料。已有手記請先匯出 JSON，再用主畫面 App 匯入。</p>
+     <p class="hint">部分裝置會分開儲存瀏覽器同主畫面 App 嘅資料。私人手記如未顯示，請喺 App 撳「連接手記」，貼上專屬連結或連接碼。本機手記可以用 JSON 備份轉移。</p>
      ${btn('backup','備份與轉移','save','','outline')}</div>`,'install-dialog');
    $('#native-install').onclick=install;
    update()

@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="zh-HK"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#16473d">
-<meta name="description" content="用粵語記錄咖啡風味，從第一口到餘韻。重溫品嚐時間軸，比較每一杯。無需登入，紀錄存於本機。">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="用粵語記錄咖啡風味，從第一口到餘韻。重溫品嚐時間軸，比較每一杯。支援本機手記同加密同步。">
 <title>品啡手記 · Coffee Journal</title>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,10 +19,14 @@
 <header><div class="wrap nav">
 <button class="wordmark" data-go="note" aria-label="品啡手記主頁"><svg width="42" height="46" viewBox="0 0 44 46" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h30v3c0 9-5 14-15 14S3 32 3 23zM34 21c12-2 9 11-3 10M4 40h29M17 14C9 13 8 6 9 4c9 1 10 6 8 10ZM21 15C20 8 25 4 31 4c0 6-3 10-10 11Z"/></g></svg>品啡手記</button>
 <nav id="nav" aria-label="主選單"></nav>
-<div class="actions"><button id="share" title="分享手記" aria-label="分享手記" data-act="share"></button><button id="backup" title="備份與轉移" aria-label="備份與轉移" data-act="backup"></button><button id="add" class="primary" data-act="new"></button></div></div></header>
+<div class="actions">
+<button id="sync-check" class="reader-only" aria-label="立即同步"></button>
+<button id="device" class="reader-only outline">私人手記</button>
+<button id="share" title="分享手記" aria-label="分享手記" data-act="share"></button><button id="backup" title="備份與轉移" aria-label="備份與轉移" data-act="backup"></button><button id="add" class="primary" data-act="new"></button></div></div></header>
+<div id="connecting" class="wrap" role="status" hidden>正在開啟私人手記…</div>
 <div id="warning" role="alert" hidden></div>
 <main class="wrap" id="page"></main>
-<footer class="wrap"><span id="storage"></span><button id="install-help" hidden>加入主畫面</button><span id="offline-indicator" role="status" hidden></span><button data-act="backup">備份與轉移</button></footer>
+<footer class="wrap"><span id="storage"></span><button id="install-help" hidden>加入主畫面</button><span id="offline-indicator" role="status" hidden></span><button class="pair-entry" data-act="pair" hidden>連接手記</button><button data-act="backup">備份與轉移</button></footer>
 <dialog id="popup" aria-labelledby="dialogtitle"></dialog>
 <div id="toast" role="status"></div>
 <template id="mountains"><img class="hills" src="DATAART" alt=""></template>
@@ -31,4 +36,5 @@
 /*ICONS*/
 /*JS*/
 /*INSTALL*/
+/*READER*/
 </script></body></html>

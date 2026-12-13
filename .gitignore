@@ -12,3 +12,8 @@
 __pycache__/
 .DS_Store
 !icons/*.png
+
+!journal.enc.json
+*.txt
+*.key
+*.pem

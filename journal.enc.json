@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "recipient": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "4VYnuIv7gx7fMKFrMZxFKPVB87E1GLaLcwdDK8TdycE",
+    "y": "Aow2DM84Hoha6g1rMaCLBCVUGjILSLBYpnhBjFloFqM"
+  },
+  "unlock": {
+    "iv": "UoQmDCOG5cgTVhZV",
+    "box": "idPucSODX7nKE7gFRE0nP6qnvb87jnirKwroDAeZ0ftaC4wbC6yGTkm4cF1M9HVp"
+  },
+  "entries": [
+    {
+      "epk": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "2aUETNBeHuRaVSp6YC-M3EmrVsNczgghXKitzYJPr7A",
+        "y": "XFQWq5jK3dHO4iLzEP-6iGGWc1bEubFve7kO0imeiSc"
+      },
+      "salt": "Gk5MNiyWHvrTWmJGANcVq27A0Dr_fenMh2ziMlG2-04",
+      "iv": "8kJZzkxleUz1uGO-",
+      "box": "_QO_JlFr79IASBcQVFQay6KAQs1dyXyb460VRmZLlzyP07bYfTfMEcMfSnmBUbq3vzAPWegJ5PRlj29RR0zPtW7CgfEhCIfm-FPTpJKNVhHS_oMF_7yNoLAkjAUf8vXy0gimllGy_fRUSI2tnjjNp8gQrnhCYjl1ZJ3ayNUPoaENTf57CM3FEKARy8zeAp3D61NOt9tYTstQ4QLc3s2rgA_PBilCpH4811SmDD8uxl8zY0N4AIu_5shZCuT6PGygMQjUZ7OcI3aeoX958XxRNkT3UWMrdv4Px6jiLnexZGxbRIbr_0HuJi_y6Xx6utvHmWgqsLbCdqavDokpQgfojytqgKSL5dOl_5_388B5T_cPgUITejZuG4h6l6zcpSjg_75BtjBESXaMM7nWamzNAD60_mm2F8BSU3fUf93qLqdnHJg420xXWNefgxLex-t7W950_Y-SnU9QKzpYq0GM_zzgfQEvD_8Ob1fhQipr-iRAD9Cs5qL8S7HpMSib24Bgxu8InQa4HoeJe_sV2ar8NrdnjOWnmbO847JrB7E1NGqCiKb0LQ_S5w8qk46k6BQ3iaAZqB-DnoYRylVjQKyvzfp9KGIqbzQVmGE7H6DwL4afdom6pa1_GboFNN8l8bcCRAsPzT3U-_RhTzMin9OK5iHG3_foq16HmTCxrMIudKEaCl1vLSm_cvHU5TZvga1vRsWsqNLq9p3WlsO3uJy2W2LwEvz6HUR-q3tRDlZLFaZ8uImRgtll3KfdtO4z3SG7xgR_J6_Vi_mcsrncyE2h_Df8Op51WcsuUVWzAs-kKkJYPVZxwwJbuqZwglE_CsdwfM1I2qgVFyeGWZODO_XP22YoIa4810RIi3bX0x-Y-QKAtWNtaEIV40ZnuVFDwSB7nWD-_ZdmvSSFkHa9FsaG76Cw5NvRzbAKgrPN1RXGbXipfa_yKnsRQeCZNGQ3xhcFt4gPiRfZf0t0UMwrwUxCdHZJWp1XpJzOtPB_ntiEp9eTl1G9wU2uZmhmiQyWLgh0Bk1sxd9elI-BEGB1vNHKPJkv7Re-NODUTwQVWnht5-G6YCUzDq-z98tJiFY2H9UY1Ygl9AA5M6GnjfL19fKgUE1TEJS01tMr7C-ErOq7BY02pmOiyU8jgjjimNV4ligdlUl68Xx1_mVg-KRIB25pp-uAqIG7GpZyUIQRgRaa9jlZVGiq-MWTLSboqv6Do_ozvfKuYFNJoPl5arvcWPjdKbTRaPJS38WbV9OHp2fl7lXTobAvxFoEsLKlNB5v3YVRcyD76tMo2DFhy3Sz7N-R45MhBCm2TF8STifEN4bQfwyvTGgKwdRCG-m1TY0g5vSUVAnEeia1iGJnZICrRRSdMPCsWg7h-f8-E8BUIyc7SaLvhZi2lmTeoDZYvDzjMrxtWLZd7TNw_Sed02TEJ718HDhGHNXhYvIPBwrVCJIKXyZKi-Z_gp--e1hMq2ffFtY1NLRoT4TIpBGP8ezgK1AJA0uqSfm9qfyqfpo5wy5LZQOXdI77WaS-ZKLUgw2MgiOgHBlPhmup5d307KEUIVLMU3dQtHYGezolh6zm-pgUhygDBn9SX_K3ey_6fs0n22MxqzeLnN6nfWd8gs-IrusWQKaIApRXZtqhEey1RXSteg"
+    }
+  ]
+}

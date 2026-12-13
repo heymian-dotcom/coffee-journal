@@ -22,6 +22,8 @@ function valid(d){
   ids.add(r.id);numbers.add(r.no);return true
  })
 }
+let reviewing=false;
+const hosted=/^https?:$/.test(location.protocol) && window.isSecureContext && !document.documentElement.hasAttribute('data-offline-copy');
 let db=seed, cached=null,canSave=true;
 function warn(s){$('#warning').hidden=false;$('#warning').textContent=s;}
 try{
@@ -40,6 +42,7 @@ const title=(s,ic)=>`<h2>${ic?icon(ic,21):''}${s}</h2>`;
 let tout;
 function toast(s){clearTimeout(tout);$('#toast').textContent=s;$('#toast').classList.add('open');tout=setTimeout(()=>$('#toast').classList.remove('open'),3600)}
 function commit(next,s){
+ if(reviewing)return;
  if(!valid(next)){toast('資料格式有誤，請檢查日期同分鐘。');return false}
  if(canSave){
   try{
@@ -49,17 +52,18 @@ function commit(next,s){
  }
  db=next;toast(canSave?s:'只存於今次分頁，請立即下載備份。');return true
 }
-window.addEventListener('storage',e=>{if((e.key===key||e.key===null)&&e.newValue!==cached)warn('其他分頁已修改資料。請先複製未儲存嘅內容，再重新載入。')});
+window.addEventListener('storage',e=>{if(!reviewing&&(e.key===key||e.key===null)&&e.newValue!==cached)warn('其他分頁已修改資料。請先複製未儲存嘅內容，再重新載入。')});
 $('#share').innerHTML=icon('share')+'<span>分享</span>';
 $('#backup').innerHTML=icon('save')+'<span>備份</span>';
 $('#add').innerHTML=icon('plus')+'新增紀錄';
 function render(next=view,reset=true){
  view=next;
  $('#nav').innerHTML=Object.entries(menus).map(([k,l])=>`<button data-go="${k}" ${view===k?'aria-current="page"':''}>${l}${k==='library'?'<b>'+db.records.length+'</b>':''}</button>`).join('');
- $('#storage').innerHTML=icon('box',16)+(canSave?'紀錄只儲存喺呢個瀏覽器，轉裝置前請先備份。':'今次改動只留喺分頁，請先備份。');
+ $('#storage').innerHTML=reviewing?icon('lock',16)+'私人回顧 · 連線時自動同步':icon('box',16)+(canSave?'紀錄只儲存喺呢個瀏覽器，轉裝置前請先備份。':'今次改動只留喺分頁，請先備份。');
  page.innerHTML=({note:notePage,library:libraryPage,trend:trendPage,guide:guidePage})[view]();
  if(view==='library'&&db.records.length)renderResults();
  if(view==='trend'&&db.records.length)renderStats();
+ document.dispatchEvent(new Event('journal:rendered'));
  if(reset)window.scrollTo(0,0);
 }
 function blank(){return `<section class="empty">${drawing(2)}<h2>記低第一杯咖啡</h2><p>由第一啖嘅感覺開始，或者匯入之前嘅手記。</p>${btn('new','新增紀錄','plus','','primary')} ${btn('backup','匯入備份','upload')}</section>`}
@@ -75,7 +79,8 @@ function notePage(){
  let region=[r.country,r.region].filter(Boolean).join('  ·  ');
  const meta=[r.variety,r.process,r.elevation].filter(Boolean);
  let summary=`<div class="above"><div class="crumb"><button data-go="library">${icon('grid',16)} 咖啡庫</button>${icon('forward',15)}<span>手記 ${num(r)}</span></div>
- <div class="actions">${btn('print','列印','print','','hidephone')}${btn('repeat','再飲一次','repeat')}${btn('edit','編輯','edit','','outline')}</div></div>
+ <div id="sync-state" class="reader-only" role="status"></div>
+ <div class="actions local-actions">${hosted&&isExample(r)?btn('pair','連接手記','lock','','pair-entry'):''}${btn('print','列印','print','','hidephone')}${isExample(r)&&hosted?'':btn('repeat','再飲一次','repeat')}${btn('edit','編輯','edit','','outline')}</div></div>
  <section class="cover">${$('#mountains').innerHTML}
  <div class="covertxt"><div class="kicker">${icon('pin',16)} ${txt(region||'產地未記錄')}</div><h1>${txt(r.name)}</h1>
  ${meta.length?'<div class="meta">'+meta.map(txt).join('<i></i>')+'</div>':''}
@@ -164,6 +169,7 @@ function askClose(){
 }
 dlg.addEventListener('cancel',e=>{e.preventDefault();askClose()});
 function editor(mode,src){
+ if(reviewing)return;
  const isEdit=mode==='edit', repeat=mode==='repeat';
  const beans=['country','region','variety','process','producer','elevation','roaster','roast','card'];
  const r=isEdit?{...src}:Object.fromEntries(fields.map(k=>[k,'']));
@@ -185,7 +191,7 @@ function editor(mode,src){
  </div><div class="modfoot">${isEdit?btn('delete','刪除','trash','','danger'):''}<span class="spacer"></span>${btn('close','取消')}<button type="submit" class="primary">${icon('check')}儲存手記</button></div></form>`,'editor');
  const form=$('#entry');form.oninput=e=>{editing.dirty=true;e.target.setCustomValidity('')};
  form.onsubmit=e=>{
-  e.preventDefault();const fd=new FormData(form);let row={...r};
+  e.preventDefault();if(reviewing)return;const fd=new FormData(form);let row={...r};
   for(let k of fields)if(fd.has(k))row[k]=String(fd.get(k)).trim();
   if(!row.name){let n=form.elements.name;n.setCustomValidity('請填寫咖啡名稱或樣本編號');n.reportValidity();return}
   if(row.minutes)row.minutes=String(Number(row.minutes));
@@ -200,6 +206,7 @@ function download(name,content,mime){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:mime}));a.download=name;dlg.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 function exportData(format){
+ if(reviewing)return;
  let name='coffee-journal-'+now()+'.'+format;
  if(format==='json')return download(name,JSON.stringify(db,null,2),'application/json');
  if(format==='csv'){
@@ -211,12 +218,15 @@ function exportData(format){
  doc.setAttribute('data-offline-copy','');
  doc.querySelectorAll('link[rel="manifest"],link[rel="apple-touch-icon"],link[rel="icon"],#install-banner img').forEach(el=>el.remove());
  for(const id of ['install-banner','install-help','offline-indicator'])doc.querySelector('#'+id).hidden=true;
+ doc.querySelectorAll('.pair-entry').forEach(el=>el.hidden=true);
+ doc.querySelector('body').classList.remove('reviewing','connecting');
  for(const selector of ['#page','#popup','#toast','#warning','#nav','#storage'])doc.querySelector(selector).replaceChildren();
  doc.querySelector('#popup').removeAttribute('open');doc.querySelector('#warning').hidden=true;
  doc.querySelector('#seed').textContent=JSON.stringify({...db,space:uid()}).replace(/</g,'\\u003c');
  download(name,'<!doctype html>\n'+doc.outerHTML,'text/html;charset=utf-8');
 }
 function shareSheet(){
+ if(reviewing)return;
  const r=currentRecord();
  const host=location.protocol==='https:'||location.protocol==='http:';
  const address=host?location.origin+location.pathname:'';
@@ -233,6 +243,7 @@ async function copyShare(){
  catch{input.focus();input.select();msg.textContent='請複製已選取嘅文字。'}
 }
 function backup(){
+ if(reviewing)return;
  modal('備份與轉移',`<div class="modbody backup"><p>現有 ${db.records.length} 筆手記。資料只存喺目前瀏覽器，轉裝置、移動檔案或清除瀏覽資料前，請先下載副本。</p>
  ${btn('html','下載完整手記','save','','primary')}<p>另存一個包含所有紀錄嘅 HTML 檔。用瀏覽器打開就可以繼續記，新舊副本各自獨立。</p>
  ${btn('json','匯出 JSON','save','','outline')}${btn('csv','匯出 CSV','save','','outline')}<p>JSON 方便匯入本手記。CSV 可以用試算表開啟，兩者都唔會自動同步。</p>
@@ -240,11 +251,12 @@ function backup(){
  <input id="file" aria-label="選取 JSON 備份" type="file" accept=".json,application/json"><div class="error" role="alert" id="filemsg"></div><div class="actions">${btn('merge','合併紀錄','upload','','outline')}${btn('restore','還原備份','repeat','','outline')}</div></div>`);
 }
 async function loadfile(replace){
+ if(reviewing)return;
  const input=$('#file'),file=input.files[0],msg=$('#filemsg');
  if(!file){msg.textContent='請先選取 JSON 檔案。';return}
  try{
   const data=JSON.parse(await file.text());if(!valid(data))throw Error('format');
-  if(!input.isConnected)return;
+  if(reviewing||!input.isConnected)return;
   let next=structuredClone(db),count=0;
   if(replace){
    if(!confirm('確定以備份嘅 '+data.records.length+' 筆紀錄取代目前 '+db.records.length+' 筆紀錄？'))return;
@@ -265,6 +277,7 @@ async function loadfile(replace){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const {go,act,id,term}=b.dataset;
+ if(reviewing && ['new','edit','repeat','delete','backup','share','merge','restore','csv','json','html','copy','pair'].includes(act))return;
  if(go){q=filter='';exact=null;pair=[];render(go);return}
  switch(act){
  case 'new':case 'edit':case 'repeat':editor(act,byId(id)||currentRecord());break;

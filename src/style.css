@@ -306,3 +306,20 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 }
 @media print{#install-banner{display:none!important}}
 @media(display-mode:standalone){#install-banner,#install-help{display:none!important}}
+body.connecting header,body.connecting main,body.connecting footer{display:none}
+#connecting{padding:90px 0;text-align:center;color:var(--muted)}
+body:not(.reviewing) .reader-only,.reviewing :is(.local-actions,#add,#share,#backup,.pair-entry,[data-act="backup"],[data-act="new"],[data-act="repeat"]){display:none}
+#device{gap:6px;background:#e5eee6;border-color:#d3e4d6}
+#sync-state{color:#416456;font-size:13px}
+.pair-entry{color:var(--deep);font-weight:600}
+.above .pair-entry{background:#e2eee5}
+#pair-form input{margin:8px 0 12px;font-size:16px}
+#pair-form .primary{width:100%;margin:8px 0 16px}
+.reader-details p{margin:10px 0 18px}
+.reader-details #device-state{color:var(--muted);font-size:14px}
+@media(max-width:580px){
+ .reviewing .nav .actions button{font-size:13px;padding:7px;gap:4px}
+ .reviewing .nav .actions button svg{width:16px}
+ #sync-state{font-size:12px}
+}
+@media(max-width:355px){#device svg{display:none}.reviewing .nav .actions button{padding:5px}}

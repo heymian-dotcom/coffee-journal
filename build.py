@@ -12,6 +12,7 @@ for key, value in {
     '/*ICONS*/': (src / 'icons.js').read_text(encoding='utf-8'),
     '/*JS*/': (src / 'journal.js').read_text(encoding='utf-8'),
     '/*INSTALL*/': (src / 'install.js').read_text(encoding='utf-8'),
+    '/*READER*/': (src / 'reader.js').read_text(encoding='utf-8'),
     'SEEDJSON': json.dumps(data,ensure_ascii=False).replace('<',r'\u003c'),
     'DATAART': 'data:image/svg+xml;base64,' + b64encode((src / 'hills.svg').read_bytes()).decode('ascii'),
 }.items():

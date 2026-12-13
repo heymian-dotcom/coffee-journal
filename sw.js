@@ -1,7 +1,7 @@
 // Restrict both cache cleanup and routing to this application's own deployment path.
 const base = new URL(self.registration.scope);
 const prefix = 'coffee-journal:' + base.pathname + ':';
-const cacheName = prefix + 'e1448862e5632d1b';
+const cacheName = prefix + 'd7e79e2a2212812d';
 const home = new URL('index.html', base).href;
 const assets = ['index.html', 'manifest.webmanifest', 'icons/icon-192.png',
   'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/maskable-512.png',
